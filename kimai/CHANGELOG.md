@@ -4,6 +4,17 @@ All notable changes to this app are documented here. The version number is the K
 version the app contains; see the
 [Kimai releases](https://github.com/kimai/kimai/releases) for changes in Kimai itself.
 
+## 2.74.0
+
+- Kimai 2.74.0. See the release notes of
+  [2.73.0](https://github.com/kimai/kimai/releases/tag/2.73.0) and
+  [2.74.0](https://github.com/kimai/kimai/releases/tag/2.74.0), which include several
+  security fixes.
+- Kimai no longer has a financial year setting: the yearly reports and the dashboard
+  widgets, including those of the reporting extras, now always use the calendar year. For
+  figures over your financial year, pick that date range in the **Period view for one user**
+  or in the export.
+
 ## 2.72.0.1
 
 - Reporting extras: new **Period view for one user**, the user report for any date range,

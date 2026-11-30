@@ -340,7 +340,7 @@ legend under the doughnut chart open the records they count, like the totals in 
 **Dashboard widget.** **Your working hours by project per week** shows one week on the dashboard in the
 same style: a bar chart of the hours per day stacked by project, and a doughnut chart with each
 project's share. The arrows step to the previous or next week. Below the charts, the totals
-for today, the week, the month and the year (or financial year) open the matching user
+for today, the week, the month and the year open the matching user
 report. To use it instead of Kimai's own **My working hours** chart, open the dashboard's
 **Settings**, add **Your working hours by project per week**, and remove **My working hours**.
 
