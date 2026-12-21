@@ -4,6 +4,21 @@ All notable changes to this app are documented here. The version number is the K
 version the app contains; see the
 [Kimai releases](https://github.com/kimai/kimai/releases) for changes in Kimai itself.
 
+## 2.77.0
+
+- Kimai 2.77.0. See the release notes of
+  [2.75.0](https://github.com/kimai/kimai/releases/tag/2.75.0),
+  [2.76.0](https://github.com/kimai/kimai/releases/tag/2.76.0) and
+  [2.77.0](https://github.com/kimai/kimai/releases/tag/2.77.0), which include many security
+  fixes.
+- When email is set up, Kimai sends a message when your email address changes, or when an API
+  token is added or deleted.
+- The monthly projects report can be exported to Excel.
+- Your own scripts that change data through Kimai's API with a browser login, instead of an
+  API token, may now be refused. See
+  [Kimai's upgrade notes](https://github.com/kimai/kimai/blob/main/UPGRADING.md). API tokens
+  keep working as before.
+
 ## 2.74.0
 
 - Kimai 2.74.0. See the release notes of
