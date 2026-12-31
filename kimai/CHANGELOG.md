@@ -4,6 +4,15 @@ All notable changes to this app are documented here. The version number is the K
 version the app contains; see the
 [Kimai releases](https://github.com/kimai/kimai/releases) for changes in Kimai itself.
 
+## 2.77.0.1
+
+- Reporting extras: the doughnut charts and their legends now show every project by name,
+  each with its own colour, instead of combining the smallest into **Other**. The bar charts
+  still combine them when there are more than eight.
+- Timesheet extras: **My times** and **All times** get a customer filter next to the project
+  filter, so a link to a customer's records shows which customer it is. The project filter is
+  back in the filter menu as well; both places show the same choice.
+
 ## 2.77.0
 
 - Kimai 2.77.0. See the release notes of

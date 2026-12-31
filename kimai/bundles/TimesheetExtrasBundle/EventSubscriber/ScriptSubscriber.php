@@ -57,7 +57,7 @@ final class ScriptSubscriber implements EventSubscriberInterface
   private const DAYS_STYLESHEET = 'timesheet-days.css';
 
   /**
-   * The script that moves the time range and project filters next to the search field.
+   * The script that shows the time range, customer and project filters next to the search field.
    *
    * @var string
    */

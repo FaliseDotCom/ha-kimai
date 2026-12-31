@@ -325,8 +325,7 @@ period.
 Select **Customer** or **Total** at the top of the table to sort it by name or by hours, and
 select it again to reverse the order. Projects and activities are sorted within their
 customer and project, and the reports remember your choice in this browser. The hours in the
-legend under the doughnut chart open the records they count, like the totals in the table;
-**Other** opens the records of all the projects it combines.
+legend under the doughnut chart open the records they count, like the totals in the table.
 
 **Summary report.** **Reporting** > **Summary** shows where your time went in one page:
 
@@ -363,7 +362,8 @@ activities in Kimai. When two of them are too alike to tell apart, for example t
 that both take their customer's red, the smaller one gets a clearly different colour, and the
 legend or breakdown shows which is which. Bars of a few minutes are drawn at a minimum height
 and small slices at a minimum size, so even a 15-minute record stays visible; hover over them
-for the exact time. Charts with more than eight groups combine the smallest into **Other**.
+for the exact time. Bar charts with more than eight groups combine the smallest into
+**Other**; the doughnut chart and its legend always show every group.
 
 Pick the period with the date field; its menu offers this week, last week, recent months,
 quarters and years. The arrows next to it move one period back or forward. The report starts
@@ -451,11 +451,12 @@ your name, then **Preferences**) to get a row per day with the day's total on **
 Selecting all records with the checkbox at the top of the list also selects the records in
 collapsed days.
 
-**Quick filters.** On **My times** and **All times**, the time range and project filters sit
-next to the search field instead of in the filter menu. A change applies straight away: the
-list reloads with the new filter. The time range keeps its menu of preset periods, and picking
-a customer in the filter menu still limits the projects on offer. To pick several projects,
-add them one after another; the list reloads after each one.
+**Quick filters.** On **My times** and **All times**, the time range, customer and project
+filters sit next to the search field. A change applies straight away: the list reloads with
+the new filter. The time range keeps its menu of preset periods, and picking a customer limits
+the projects on offer. To pick several customers or projects, add them one after another; the
+list reloads after each one. Customer and project are also in the filter menu, where they wait
+for its **Search** button; both places show the same choice.
 
 **Closable filters.** The filter menu next to the search field on Kimai's lists closes when you
 click anywhere outside it, and has a **Close** button next to **Search**. Kimai's own filter

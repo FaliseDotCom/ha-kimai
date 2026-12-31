@@ -118,7 +118,7 @@ preferences.
 Improvements to **My times** and **All times**. With Kimai's daily stats turned on, each day's
 total row moves to the top of the day and can be clicked to collapse the day to just that
 row. One button collapses or expands all days, and the browser remembers which days are
-collapsed. The time range and project filters sit next to the search field and apply
+collapsed. The time range, customer and project filters sit next to the search field and apply
 straight away. On all of Kimai's lists, the filter menu closes on a click outside it and gets a
 close button.
 

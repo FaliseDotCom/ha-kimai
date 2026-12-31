@@ -1,6 +1,6 @@
 {
   "name": "falisedotcom/kimai-timesheet-extras-bundle",
-  "description": "Improvements to Kimai's record lists: collapsible days with a collapse all button, quick filters for the period and project, and closable search filters",
+  "description": "Improvements to Kimai's record lists: collapsible days with a collapse all button, quick filters for the period, customer and project, and closable search filters",
   "homepage": "https://github.com/FaliseDotCom/kimai-timesheet-extras-bundle",
   "support":
   {
@@ -8,7 +8,7 @@
     "source": "https://github.com/FaliseDotCom/kimai-timesheet-extras-bundle"
   },
   "type": "kimai-plugin",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "keywords": [ "kimai", "kimai-plugin" ],
   "license": "MIT",
   "authors": [
