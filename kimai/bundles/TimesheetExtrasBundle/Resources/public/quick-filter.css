@@ -24,10 +24,11 @@
   width: 16rem;
 }
 
+/* Narrow enough to stay side by side, after the period, next to the page's own buttons. */
 .timesheet-quick-filter-customers,
 .timesheet-quick-filter-projects
 {
-  width: 16rem;
+  width: 12rem;
 }
 
 /* The preset periods open above the list's sticky header, as Kimai does for its search menu. */
