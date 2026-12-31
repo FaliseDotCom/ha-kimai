@@ -31,6 +31,22 @@
   width: 12rem;
 }
 
+/* With only one of the two filled, the empty one gives room to the chosen name; together they
+   stay as wide as before. */
+@media ( min-width: 576px )
+{
+  .timesheet-quick-filter:has( .has-items ) .timesheet-quick-filter-item:not( .timesheet-quick-filter-daterange, :has( .has-items ) )
+  {
+    width: 9rem;
+  }
+
+  .timesheet-quick-filter-customers:has( .has-items ):not( :has( ~ .timesheet-quick-filter-projects .has-items ) ),
+  .timesheet-quick-filter-customers:not( :has( .has-items ) ) ~ .timesheet-quick-filter-projects:has( .has-items )
+  {
+    width: 15rem;
+  }
+}
+
 /* The preset periods open above the list's sticky header, as Kimai does for its search menu. */
 .timesheet-quick-filter .dropdown-menu
 {
@@ -62,6 +78,27 @@
 .timesheet-quick-filter .ts-wrapper.has-items .ts-control > input::placeholder
 {
   color: transparent;
+}
+
+/* A chosen name stays on one line, and ends in an ellipsis when it does not fit. Its remove
+   button is placed over the space kept free at the end, so it always stays visible. That space
+   overrules an !important of the select box's own styles. */
+.timesheet-quick-filter .ts-wrapper.plugin-remove_button .ts-control > .item
+{
+  position: relative;
+  display: block;
+  max-width: 100%;
+  padding-inline-end: 1.75rem !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timesheet-quick-filter .ts-wrapper.plugin-remove_button .ts-control > .item .remove
+{
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
 }
 
 @media ( max-width: 575.98px )

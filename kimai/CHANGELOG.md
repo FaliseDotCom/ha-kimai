@@ -4,6 +4,12 @@ All notable changes to this app are documented here. The version number is the K
 version the app contains; see the
 [Kimai releases](https://github.com/kimai/kimai/releases) for changes in Kimai itself.
 
+## 2.77.0.2
+
+- Timesheet extras: a customer or project chosen in the filters next to the search field stays
+  on one line, shortened when it does not fit, so the page's buttons line up with the search
+  field.
+
 ## 2.77.0.1
 
 - Reporting extras: the doughnut charts and their legends now show every project by name,
