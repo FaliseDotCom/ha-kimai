@@ -4,6 +4,15 @@ All notable changes to this app are documented here. The version number is the K
 version the app contains; see the
 [Kimai releases](https://github.com/kimai/kimai/releases) for changes in Kimai itself.
 
+## 2.77.0.3
+
+- Timesheet extras: the time range, customer and project filters next to the search field have
+  their label above them, and the customer and project filters are as wide as the chosen names.
+  The page's buttons line up with the search field on every screen width.
+- Timesheet extras: a customer or project chosen next to the search field now shows in the
+  filter menu right away, and the browser's back button shows the filters that belong to the
+  list.
+
 ## 2.77.0.2
 
 - Timesheet extras: a customer or project chosen in the filters next to the search field stays

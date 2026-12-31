@@ -41,7 +41,8 @@ Customer and project are in the filter menu as well, where they wait for the men
 **Search** button like its other fields. Both places always show the same choice, so there is
 one set of filters: the number on the filter button and a search saved as default include
 them, and a link to the records of a customer or project shows it in the toolbar. The time
-range is only in the toolbar. On a narrow screen the filters take the full width, below the
+range is only in the toolbar. Each filter has its label above it, and the customer and project
+filters are as wide as the chosen names. On a narrow screen the filters take the full width, below the
 search field.
 
 ## Closable filters
@@ -67,14 +68,15 @@ appear more than once; those parts collapse together.
 
 On the same routes, whatever the daily stats preference, `quick-filter.js` and
 `quick-filter.css` are added. The script runs before Kimai sets up its pickers on the page's
-`load` event. It moves the `daterange` field (with its input group of presets and its label,
-kept for screen readers) out of the filter menu into a bar after the search field, inside the
+`load` event. It moves the `daterange` field (with its input group of presets and its label)
+out of the filter menu into a bar after the search field, inside the
 same search form, and removes its row from the menu. The `customers` and `projects` fields
 stay in the menu; the bar gets a copy of each without a name, so it is not submitted. A change
 in a copy is written to Kimai's field, and a change in Kimai's field, including the projects
 it loads for a customer, is shown in the copy. Kimai then builds its date picker and select
 boxes in the bar too. A change in the bar sets the hidden page number to 1 and submits the
-form, as the menu's **Search** button does.
+form, as the menu's **Search** button does. The script also measures where the search field is,
+so the page's own buttons line up with it.
 
 The filters script, `search-filter.js`, is added to every page for logged-in users, because
 most of Kimai's lists have a filter menu; it does nothing on pages without one. It finds

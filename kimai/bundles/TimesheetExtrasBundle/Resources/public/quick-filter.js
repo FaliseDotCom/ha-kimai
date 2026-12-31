@@ -109,11 +109,39 @@ const FORM_CLASS = 'timesheet-quick-filter-form';
 const ITEM_CLASS = 'timesheet-quick-filter-item';
 
 /**
- * Bootstrap's class that hides a label visually but keeps it for screen readers.
+ * Bootstrap's class of a label above its field.
  *
  * @type {string}
  */
-const HIDDEN_LABEL_CLASS = 'visually-hidden';
+const LABEL_CLASS = 'form-label';
+
+/**
+ * Selector of the page header's row, which holds the search form and the page's own buttons.
+ *
+ * @type {string}
+ */
+const HEADER_ROW_SELECTOR = '.page-header .row';
+
+/**
+ * Selector of the page's own buttons in the header's row.
+ *
+ * @type {string}
+ */
+const ACTIONS_SELECTOR = ':scope > .col-auto';
+
+/**
+ * Class of the page's own buttons once they line up with the search field.
+ *
+ * @type {string}
+ */
+const ACTIONS_CLASS = 'timesheet-quick-filter-actions';
+
+/**
+ * CSS property with the distance of the page's own buttons from the top of the header's row.
+ *
+ * @type {string}
+ */
+const ACTIONS_OFFSET_PROPERTY = '--timesheet-quick-filter-offset';
 
 /**
  * Returns the part of a field that moves to the toolbar: the date range's input group, with
@@ -159,7 +187,7 @@ function getLabel( form, field )
 }
 
 /**
- * Creates a quick filter, with its label kept for screen readers only.
+ * Creates a quick filter, with its label above it.
  *
  * @param {string} name The ID of Kimai's field, which names the filter's class.
  * @param {?HTMLLabelElement} label The label of the filter.
@@ -173,7 +201,7 @@ function createItem( name, label, widget )
 
   if ( label )
   {
-    label.className = HIDDEN_LABEL_CLASS;
+    label.className = LABEL_CLASS;
     item.append( label );
   }
 
@@ -212,6 +240,29 @@ function setValues( select, values )
 }
 
 /**
+ * Selects the given values in a select field without reporting a change, also in its select
+ * box when Kimai has set that up. A reported change would make Kimai load the next field's
+ * options, and leave that field out of a search submitted meanwhile.
+ *
+ * @param {HTMLSelectElement} select The select field.
+ * @param {Array<string>} values The values to select.
+ * @returns {void}
+ */
+function setValuesSilently( select, values )
+{
+  if ( select.tomselect )
+  {
+    select.tomselect.setValue( values, true );
+    return;
+  }
+
+  for ( const option of select.options )
+  {
+    option.selected = values.includes( option.value );
+  }
+}
+
+/**
  * Deselects the projects of customers that are not selected, as they would leave the list
  * empty. Without a selected customer, all projects stay.
  *
@@ -228,10 +279,8 @@ function dropOtherProjects( form )
   }
 
   const selected = getValues( customers );
-  for ( const option of [ ...projects.selectedOptions ] )
-  {
-    option.selected = selected.includes( option.dataset.customer );
-  }
+  const kept = [ ...projects.selectedOptions ].filter( ( option ) => selected.includes( option.dataset.customer ) );
+  setValuesSilently( projects, kept.map( ( option ) => option.value ) );
 }
 
 /**
@@ -255,12 +304,6 @@ function copyField( form, field, bar )
   {
     label.removeAttribute( 'id' );
     label.htmlFor = copy.id;
-
-    // An empty select box shows its label as placeholder, so it is clear what it filters.
-    if ( !copy.hasAttribute( 'placeholder' ) )
-    {
-      copy.setAttribute( 'placeholder', label.textContent.trim() );
-    }
   }
 
   bar.append( createItem( field.id, label, copy ) );
@@ -281,11 +324,7 @@ function copyField( form, field, bar )
 
   copy.addEventListener( 'change', () => sync( () =>
   {
-    const values = getValues( copy );
-    for ( const option of field.options )
-    {
-      option.selected = values.includes( option.value );
-    }
+    setValuesSilently( field, getValues( copy ) );
 
     if ( field.id === CUSTOMERS_ID )
     {
@@ -330,6 +369,39 @@ function submit( form )
 }
 
 /**
+ * Lines the page's own buttons up with the search field, whatever stands above and below it,
+ * and keeps them so when the filters or the window change size. Buttons that wrapped below the
+ * search form stay there.
+ *
+ * @param {HTMLFormElement} form The search form.
+ * @param {HTMLElement} search The search field group.
+ * @returns {void}
+ */
+function alignActions( form, search )
+{
+  const row = form.closest( HEADER_ROW_SELECTOR );
+  const actions = row?.querySelector( ACTIONS_SELECTOR );
+  const column = [ ...row?.children ?? [] ].find( ( child ) => child.contains( form ) );
+  if ( !actions || !column )
+  {
+    return;
+  }
+
+  const align = () =>
+  {
+    const searchBox = search.getBoundingClientRect();
+    const actionsBox = actions.getBoundingClientRect();
+    const beside = actionsBox.left >= column.getBoundingClientRect().right - 1;
+    const offset = searchBox.top - row.getBoundingClientRect().top + ( searchBox.height - actionsBox.height ) / 2;
+    actions.style.setProperty( ACTIONS_OFFSET_PROPERTY, ( beside ? Math.max( 0, offset ) : 0 ) + 'px' );
+  };
+
+  actions.classList.add( ACTIONS_CLASS );
+  const observer = new ResizeObserver( align );
+  [ row, column, form, search, actions ].forEach( ( element ) => observer.observe( element ) );
+}
+
+/**
  * Shows the time range, customer and project filters of the record list's search form in a bar
  * next to the search field.
  *
@@ -371,8 +443,22 @@ function init()
   search.after( bar );
   form.classList.add( FORM_CLASS );
 
-  // A page restored with the browser's back button can be filtered again.
-  window.addEventListener( 'pageshow', () => delete form.dataset.quickFilterSubmitting );
+  alignActions( form, search );
+
+  // Without this, the browser's back button puts the choice made last into the fields, while
+  // the select boxes and the list still show the one before.
+  form.autocomplete = 'off';
+
+  // The same holds for a page the browser kept as it was; reloading shows its own filters.
+  window.addEventListener( 'pageshow', ( event ) =>
+  {
+    if ( event.persisted && form.dataset.quickFilterSubmitting )
+    {
+      window.location.reload();
+    }
+
+    delete form.dataset.quickFilterSubmitting;
+  } );
 }
 
 init();

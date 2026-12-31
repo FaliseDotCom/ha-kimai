@@ -6,8 +6,16 @@
 {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: flex-end;
   gap: 0.5rem;
+  max-width: 100%;
+}
+
+/* On one line with the filters, the buttons and search field line up with the fields, below
+   the labels. */
+.btn-list:has( > .timesheet-quick-filter-form )
+{
+  align-items: flex-end;
 }
 
 .timesheet-quick-filter
@@ -16,6 +24,24 @@
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 0.5rem;
+  max-width: 100%;
+}
+
+.timesheet-quick-filter-item
+{
+  max-width: 100%;
+}
+
+.timesheet-quick-filter-item > .form-label
+{
+  margin-bottom: 0.25rem;
+}
+
+/* The script measures how far the page's own buttons go down to line up with the search field. */
+.timesheet-quick-filter-actions
+{
+  align-self: flex-start;
+  margin-top: var( --timesheet-quick-filter-offset, 0 );
 }
 
 /* Wide enough for a period in any of Kimai's date formats. */
@@ -24,26 +50,19 @@
   width: 16rem;
 }
 
-/* Narrow enough to stay side by side, after the period, next to the page's own buttons. */
+/* As wide as the chosen names, up to the whole width. */
 .timesheet-quick-filter-customers,
 .timesheet-quick-filter-projects
 {
-  width: 12rem;
+  min-width: 8rem;
 }
 
-/* With only one of the two filled, the empty one gives room to the chosen name; together they
-   stay as wide as before. */
 @media ( min-width: 576px )
 {
-  .timesheet-quick-filter:has( .has-items ) .timesheet-quick-filter-item:not( .timesheet-quick-filter-daterange, :has( .has-items ) )
+  /* A long name is shortened instead of pushing the page's own buttons away. */
+  .col:has( .timesheet-quick-filter-form )
   {
-    width: 9rem;
-  }
-
-  .timesheet-quick-filter-customers:has( .has-items ):not( :has( ~ .timesheet-quick-filter-projects .has-items ) ),
-  .timesheet-quick-filter-customers:not( :has( .has-items ) ) ~ .timesheet-quick-filter-projects:has( .has-items )
-  {
-    width: 15rem;
+    min-width: 0;
   }
 }
 
@@ -60,24 +79,19 @@
   width: 100%;
 }
 
-/* With a choice shown, the search field after it takes no room until the box is used, so the
-   box stays one line high, also with a long name. */
-.timesheet-quick-filter .ts-wrapper.has-items .ts-control > input
+/* The search field in the box takes little room, so the box is as wide as its chosen names. */
+.timesheet-quick-filter .ts-control > input
 {
-  flex: 1 1 0.25rem;
-  width: 0.25rem;
-  min-width: 0.25rem;
+  flex: 1 1 4rem;
+  width: 4rem;
+  min-width: 0;
 }
 
+/* With a choice shown, it takes no room at all until the box is used. */
 .timesheet-quick-filter .ts-wrapper.has-items:not( .focus ) .ts-control > input
 {
   position: absolute;
   opacity: 0;
-}
-
-.timesheet-quick-filter .ts-wrapper.has-items .ts-control > input::placeholder
-{
-  color: transparent;
 }
 
 /* A chosen name stays on one line, and ends in an ellipsis when it does not fit. Its remove
@@ -103,6 +117,7 @@
 
 @media ( max-width: 575.98px )
 {
+  .timesheet-quick-filter-form,
   .timesheet-quick-filter,
   .timesheet-quick-filter-daterange,
   .timesheet-quick-filter-customers,
