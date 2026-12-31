@@ -44,6 +44,26 @@
   width: 100%;
 }
 
+/* With a choice shown, the search field after it takes no room until the box is used, so the
+   box stays one line high, also with a long name. */
+.timesheet-quick-filter .ts-wrapper.has-items .ts-control > input
+{
+  flex: 1 1 0.25rem;
+  width: 0.25rem;
+  min-width: 0.25rem;
+}
+
+.timesheet-quick-filter .ts-wrapper.has-items:not( .focus ) .ts-control > input
+{
+  position: absolute;
+  opacity: 0;
+}
+
+.timesheet-quick-filter .ts-wrapper.has-items .ts-control > input::placeholder
+{
+  color: transparent;
+}
+
 @media ( max-width: 575.98px )
 {
   .timesheet-quick-filter,
